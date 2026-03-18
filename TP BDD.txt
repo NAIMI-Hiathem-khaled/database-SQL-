@@ -1,0 +1,153 @@
+                                              note for data baze ;
+----------------------------------------------------------------------------------------------------
+                                                                                                    |
+                                                                                                    |
+CRATE DATABASE my_DB;                                                                               |
+                                                                                                    |
+----------------------------------------------------------------------------------------------------
+                                                                                                    |
+USE my_DB;      // BACH NKHDEM BIHA                                                                 |
+                                                                                                    |
+----------------------------------------------------------------------------------------------------
+                                                                                                    |
+DROP DATABASE my_DB;  //delete data base                                                            |
+                                                                                                    |
+----------------------------------------------------------------------------------------------------
+                                                                                                    |
+RENAME  TABLE  my_DB TO workers ;                  //  RONAME  TABLE  orignale_name  TO workers     |
+                                                                                                    |
+----------------------------------------------------------------------------------------------------
+                                                                                                    |
+ALTER TABEL employees                                      // add clumn phon_number                 |
+ADD phone_number VARCHAR5(15);                                                                      |
+                                                                                                    |
+----------------------------------------------------------------------------------------------------
+                                                                                                    |
+ALTER TABLE employees                                                                               |
+CHANGE phone_number email VARCHAR(255);           // change name of the colum and his type          |
+                                                                                                    |
+----------------------------------------------------------------------------------------------------
+                                                                                                     |
+ALTER TABLE employees                                  // change                                     |
+MODIFY email VARCHAR(100);                                                                           |
+                                                                                                     |
+----------------------------------------------------------------------------------------------------
+                                                                                                     |
+ALTER TABLE employees                                  // change                                     |
+MODIFY email VARCHAR(100) AFTER firste_nmae ;                                                        |
+                                                                                                     |
+----------------------------------------------------------------------------------------------------
+ALTER TABLE employess                                                                                |
+DROP COLUMN email ;                                       //delete column ;                          |
+_____________________________________________________________________________________________________|__________________________________________________________________________________________________________
+ 	                                            	                             	                   |
+ 	                                            	                                                   |
+INSERT INTO employess 	                                            	                                   |
+VALUE (1 ,"haithem khaled "," NZIMI ", 24.50 ,"2022-01-04"); 	                                           |
+                                                                      	                                   |
+       SELECT * FROM  employess; 	                                                                   | 
+ 	                                                                                                   |
+-----------------------------------------------------------------------------------------------------------
+                                                                                                           |
+                                                                                                           |
+INSERT INTO employess                                                                                      |
+VALUES (2 ,"ali "," boss ", 30.90 ,"2022-01-04"),                                                          |
+                                                                                                           |
+       (3 ,"moman  "," gg", 29.80 ,"2019-01-04"),                                                          |
+                                                                                                           |
+       (4,"mohamed "," trehard ", 33.50 ,"2012-01-04"); 	                                           |
+                                                                                                           |
+       SELECT * FROM  employess;                                                                           |
+---------------------------------------------------------------------------------------------------------------
+
+
+INSERT INTO employess(employess_id,first_name,last_name)
+VALUE (5 ,"B4-4 ","anonymos " ); 	
+       
+       SELECT * FROM  employess;
+---------------------------------------------------------------------------------------------------------------
+giv you table containe djaste first_name and last_name of  all the employees this commend 
+
+SELECT first_name ,last_name FROM employess;
+
+---------------------------------------------------------------------------------------------------------------
+                                                                                                               |
+SELECT * FROM `employess` WHERE hourly_pay <30.00;                                                             |
+---------------------------------------------------------------------------------------------------------------
+SELECT *FROM employess where hire_date <="2020-00-00";                                                         |
+--------------------------------------------------------------------------------------------------------------- 
+                                                                                                               |  
+SELECT *FROM employess WHERE hire_date IS NOT NULL ;                                                           |
+______________________________________________________________________________________________________________ |                                                  
+                                                                                                               |
+DELETE FROM employess                                                                                          |       
+WHERE employess_id=5;    //delet row                                                                           |
+                                                                                                               |
+SELECT* FROM employess;                                                                                        |
+                                                                                                               |
+______________________________________________________________________________________________________________ |
+                                                                                                               |
+                                                                                                               |
+INSERT INTO test
+VALUE(CURRENT_DATE(),CURRENT_TIME(),NO());         //function of time 
+SELECT*FROM test;
+
+    
+INSERT INTO test                                                                                                  |
+VALUE(CURRENT_DATE()+1,NULL,NULL);  //modinfation in the time                                                     |
+SELECT*FROM test;                                                                                                 |
+                                                                                                                  |
+------------------------------------------------------------------------------------------------------------------
+                                                                                                                  |
+CREATE TABLE products(                                                                                            | 
+product_id INT UNIQUE,                                                                                            |
+  product_nam   VARCHAR(25),                                                                                      |
+    price DECIMAL(4,2)                                                                                            |                       
+);                                                                                                                |
+---------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                             |
+CREATE TABLE Evaluation(                                                                                                                     |     
+NumIns INT,                                                     // bache tecreei clee itrongare                                              |
+Code_Mod VARCHAR(5) ,                                                                                                                        |    
+DateEvaluation DATE ,                                                                                                                        |
+Note Decimal(4,2),                                                                                                                           |
+    FOREIGN KEY(NumIns/* hadi nta3 column jadid*/) REFERENCES etudiant(NumIns)/* hadi nta3 isme table w colum li baghi tarbat m3ah*/ ,       |                                                           
+     FOREIGN KEY(Code_Mod) REFERENCES module(Code_Mod)                                                                                       |    
+);                                                                                                                                           |   
+                                                                                                                                             |
+----------------------------------------------------------------------------------------------------------------------------------------------                      
+                                                                                                                                            |
+                                                                                                                                            |
+ALTER TABLE produit_3                                          //hada bach tmodifi fel isem nta3 column                                     |                                                  
+CHANGE COLUMN cout couttt INT;                                                                                                              |
+                                                                                                                                            |
+------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                             |
+ALTER TABLE produit_3                                                //bach tnaèi charet                                                     |
+DROP CONSISTENT haha  <------ hada isme nta3 constrain ;                                                                                     |
+                                                                                                                                             |
+---------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                             |
+SELECT * FROM `produit` WHERE prix  BETWEEN 3 and 5;                                                                                         |
+                                                                                                                                             |
+---------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                              |
+                                                                                                                                              |
+SELECT nomm_cli FROM client WHERE                                                                                                             |
+num_cli IN( SELECT num_cli FROM commande WHERE                                                                                                | 
+          num_com IN (SELECT num_com FROM detail_1 WHERE qte >1 AND num_prod IN(SELECT num_prod FROM produit WHERE des_pord ="casque blu"))); |
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Développer Exécuter la requête à nouveau Éditer Expliquer Profilage Signet Base de données : tp_3 Daté du : 22:47:29
+SELECT SUM(qte),num_prod FROM detail_1 GROUP BY num_prod;
+
+
+---------------------------------------------------------------------------------------------------------------------------------------
+ELECT num_com
+FROM detail_1
+GROUP BY num_com
+HAVING COUNT(DISTINCT num_prod) = (SELECT COUNT(num_prod) FROM produit);
+
+_________________________________________________________________________________________________________________________________________
+
+Donner les noms des clients sans doublons.
